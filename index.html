@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>BOUTON | Цветочный магазин</title>
+
+<style>
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        font-family: "Playfair Display", serif;
+        background-color: #fff9fb;
+        color: #3c2a2a;
+        overflow-x: hidden;
+    }
+
+    /* Премиальная шапка */
+    header {
+        background: linear-gradient(135deg, #d9bebe, #e7c7c7);
+        color: white;
+        padding: 60px 20px;
+        text-align: center;
+        border-bottom: 3px solid #e6b9b9;
+        animation: fadeIn 1.2s ease;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 50px;
+        letter-spacing: 3px;
+        font-weight: 700;
+        text-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+
+    header p {
+        font-size: 20px;
+        margin-top: 10px;
+        opacity: 0.9;
+    }
+
+    /* Навигация */
+    nav {
+        background-color: #f2d4d4;
+        padding: 15px;
+        text-align: center;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        border-bottom: 2px solid #e6b9b9;
+    }
+
+    nav a {
+        margin: 0 20px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #3c2a2a;
+        cursor: pointer;
+        text-decoration: none;
+        transition: color 0.3s, letter-spacing 0.3s;
+    }
+
+    nav a:hover {
+        color: #a55b5b;
+        letter-spacing: 1px;
+    }
+
+    html, body {
+        height: 100%;
+        margin: 0;
+        padding: 0;
+    }
+
+    .container {
+        background-image: url("fon2.jpeg");
+        background-repeat: repeat;
+        background-size: auto;
+        border-radius: 25px;
+        padding: 40px;
+    }
+
+    h2 {
+        text-align: center;
+        font-size: 32px;
+        margin-bottom: 30px;
+        letter-spacing: 1px;
+        color: #4b2e2e;
+    }
+
+    .section {
+        opacity: 0;
+        visibility: hidden;
+        position: absolute;
+        width: 100%;
+        left: 0;
+        top: auto;
+        transition: opacity 0.5s ease;
+    }
+
+    .section.active {
+        opacity: 1;
+        visibility: visible;
+        position: relative;
+    }
+
+    /* Плавный fade-in */
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 🔥 Карточки */
+    .flowers {
+        display: flex;
+        justify-content: center;
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    .card {
+        width: 260px;
+        padding: 15px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        transition: 0.3s ease;
+        transform: translateY(30px);
+        animation: fadeInCard 1s forwards;
+    }
+
+    @keyframes fadeInCard {
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.25);
+    }
+
+    .card img {
+        width: 100%;
+        border-radius: 15px;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .price {
+        font-size: 18px;
+        font-weight: bold;
+        color: #a02f3c;
+        margin-top: 5px;
+    }
+
+    .section { display: none; animation: fadeIn 0.6s ease; }
+    .active { display: block; }
+
+    footer {
+        background-color: #f2d4d4;
+        text-align: center;
+        padding: 20px;
+        margin-top: 60px;
+        color: #533434;
+        font-size: 14px;
+    }
+
+    @media(max-width: 600px) {
+        header h1 { font-size: 34px; }
+        nav a { display: block; margin: 10px 0; }
+        .card { width: 100%; }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BOUTON</h1>
+    <p>Цветы, которые говорят за вас 🌸</p>
+</header>
+
+<nav>
+    <a onclick="showSection('home')">Главная</a>
+    <a onclick="showSection('bouquets')">Букеты</a>
+    <a onclick="showSection('about')">О нас</a>
+    <a onclick="showSection('delivery')">Доставка</a>
+    <a onclick="showSection('contacts')">Контакты</a>
+</nav>
+
+<!-- 🏠 ГЛАВНАЯ -->
+<div id="home" class="container section active">
+    <h2>BOUTON — Цветы, которые говорят за вас</h2>
+    <div style="text-align:center; font-size:20px; max-width:900px; margin:auto;">
+        <p>Мы создаём букеты, наполненные эмоциями, эстетикой и заботой.</p>  
+        <p>Каждый цветок — это часть истории, которую мы помогаем рассказать красиво и нежно.</p>  
+        <p>У нас вы найдёте авторские композиции, премиальные букеты, подарочные наборы и сезонные коллекции.</p>
+    </div>
+</div>
+
+<!-- 💐 БУКЕТЫ -->
+<div id="bouquets" class="container section">
+    <h2>Наши букеты</h2>
+
+    <div class="flowers">
+
+        <div class="card">
+            <img src="roses.jpeg">
+            <h3>Розы</h3>
+            <p class="price">25 000 ₸</p>
+        </div>
+
+        <div class="card">
+            <img src="tulips.jpeg">
+            <h3>Тюльпаны</h3>
+            <p class="price">18 000 ₸</p>
+        </div>
+
+        <div class="card">
+            <img src="pion.jpeg">
+            <h3>Пионы</h3>
+            <p class="price">75 000 ₸</p>
+        </div>
+
+        <div class="card">
+            <img src="orchd.jpeg">
+            <h3>Орхидеи</h3>
+            <p class="price">25 000 ₸</p>
+        </div>
+
+        <div class="card">
+            <img src="mix.jpeg">
+            <h3>Микс-букет</h3>
+            <p class="price">27 000 ₸</p>
+        </div>
+
+        <div class="card">
+            <img src="romashki1.jpeg">
+            <h3>Ромашки</h3>
+            <p class="price">17 000 ₸</p>
+        </div>
+
+        <div class="card">
+            <img src="gort1.jpeg">
+            <h3>Гортензии</h3>
+            <p class="price">30 000 ₸</p>
+        </div>
+
+        <div class="card">
+            <img src="ranunkulis.jpeg">
+            <h3>Ранункулюсы</h3>
+            <p class="price">77 000 ₸</p>
+        </div>
+
+        <div class="card">
+            <img src="sunny.jpeg">
+            <h3>Подсолнухи</h3>
+            <p class="price">20 000 ₸</p>
+        </div>
+
+        <div class="card">
+            <img src="lavand.jpeg">
+            <h3>Лаванда</h3>
+            <p class="price">22 000 ₸</p>
+        </div>
+
+        <div class="card">
+            <img src="eustoma.jpeg">
+            <h3>Эустома</h3>
+            <p class="price">20 000 ₸</p>
+        </div>
+
+        <div class="card">
+            <img src="box.jpeg">
+            <h3>Подарочный бокс</h3>
+            <p class="price">55 000 ₸</p>
+        </div>
+
+    </div>
+
+    <div style="text-align:center; margin-top:25px; font-size:20px;">
+        <p>Мы подбираем цветы так, чтобы каждый букет создавал настроение и передавал эмоции.</p>
+        <p>Выберите стиль — остальное мы сделаем сами.</p>
+    </div>
+</div>
+
+<!-- 🕊 О НАС -->
+<div id="about" class="container section">
+    <h2>О нас</h2>
+    <div style="text-align:center; font-size:20px; max-width:850px; margin:auto;">
+        <p>BOUTON — премиальная студия цветов, где искусство встречается с чувствами.</p>
+        <p>Мы создаём авторские композиции, уделяя внимание каждому оттенку, каждой детали и каждому пожеланию клиента.</p>
+        <p>Наш стиль — нежность, эстетика и атмосфера.</p>
+        <p>Мы работаем для тех, кто ценит красоту, свежесть и индивидуальность.</p>
+    </div>
+</div>
+
+<!-- 📦 ДОСТАВКА -->
+<div id="delivery" class="container section">
+    <h2>Доставка</h2>
+    <div style="text-align:center; font-size:20px; max-width:850px; margin:auto;">
+        <p>Мы предлагаем быструю и бережную доставку по всему Шымкенту.</p>
+        <p>🚚 Доставка в день заказа</p>
+        <p>⏱ Срочно — от 30 минут</p>
+        <p>🎁 Подарочная упаковка и открытка</p>
+        <p>Мы доставляем так, будто вы вручаете букет лично — с теплом и заботой.</p>
+    </div>
+</div>
+
+<!-- 📞 КОНТАКТЫ -->
+<div id="contacts" class="container section">
+    <h2>Контакты</h2>
+    <div style="text-align:center; font-size:20px;">
+        <p>
+            <a href="https://2gis.kz/shymkent/geo/70000001099375402"
+               target="_blank"
+               style="font-size:22px; text-decoration:none; color:#3c2a2a;">
+               📍Адрес: <b>Shymkent, Dulati 10</b>
+            </a>
+        </p>
+        <p>
+            <a href="https://wa.me/77003001122"
+               target="_blank"
+               style="font-size:22px; text-decoration:none; color:#3c2a2a;">
+               📞WhatsApp: <b>+7 (700) 300 1122</b>
+            </a>
+        </p>
+        <p>
+            <a href="https://instagram.com/bouton_shymkent"
+               target="_blank"
+               style="font-size:22px; text-decoration:none; color:#3c2a2a;">
+               🌸 Instagram: <b>@bouton_shymkent</b>
+            </a>
+        </p>
+        <p>⏰ График: 10:00 - 00:00</p>
+        <p>Мы всегда рады помочь вам выбрать идеальный букет.</p>
+    </div>
+</div>
+
+<footer>
+    ©️ 2023 BOUTON | Flower market
+</footer>
+
+<script>
+    function showSection(id) {
+        document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+    }
+</script>
+
+</body>
+</html>
